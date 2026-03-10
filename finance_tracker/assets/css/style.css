@@ -1,0 +1,474 @@
+/* =========================
+GLOBAL
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+min-height:100vh;
+}
+
+/* =========================
+AUTH PAGES (LOGIN / REGISTER)
+========================= */
+
+.auth-container{
+width:100%;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.auth-card{
+width:360px;
+padding:40px;
+background:rgba(255,255,255,0.05);
+border-radius:16px;
+backdrop-filter:blur(12px);
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+.auth-card h2{
+margin-bottom:20px;
+}
+
+.auth-card input,
+.auth-card select{
+width:100%;
+padding:12px;
+margin-top:12px;
+border:none;
+border-radius:6px;
+background:rgba(255,255,255,0.08);
+color:white;
+}
+
+.auth-card button{
+width:100%;
+padding:12px;
+margin-top:16px;
+background:#3b82f6;
+border:none;
+border-radius:6px;
+color:white;
+cursor:pointer;
+}
+
+.auth-card button:hover{
+background:#2563eb;
+}
+
+.auth-card a{
+display:block;
+margin-top:12px;
+color:#60a5fa;
+text-decoration:none;
+}
+
+.error{
+color:#f87171;
+margin-bottom:10px;
+}
+
+/* =========================
+DASHBOARD LAYOUT
+========================= */
+
+.layout{
+display:flex;
+min-height:100vh;
+width:100%;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:240px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+padding:30px 20px;
+border-right:1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar h2{
+margin-bottom:25px;
+font-size:25px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar li{
+margin-bottom:18px;
+}
+
+.sidebar a{
+text-decoration:none;
+color:#cbd5f5;
+font-size:19px;
+transition:0.2s;
+}
+
+.sidebar a:hover{
+color:#3b82f6;
+}
+
+/* MAIN */
+
+.main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+/* TOPBAR */
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 30px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+font-size:18px;
+font-weight:bold;
+}
+
+.user-info{
+font-size:14px;
+}
+
+.logout-btn{
+margin-left:10px;
+color:#60a5fa;
+text-decoration:none;
+}
+
+/* CONTENT */
+
+.content{
+padding:40px;
+width:100%;
+}
+
+/* =========================
+WALLETS
+========================= */
+
+.wallet-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+margin-bottom:40px;
+}
+
+.wallet-card{
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:14px;
+backdrop-filter:blur(10px);
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+transition:0.2s;
+}
+
+.wallet-card:hover{
+transform:translateY(-4px);
+}
+
+.wallet-card h3{
+margin-bottom:10px;
+}
+
+.wallet-card p{
+margin-bottom:8px;
+color:#cbd5f5;
+}
+
+/* PROGRESS BAR */
+
+.progress{
+width:100%;
+height:8px;
+background:#1e293b;
+border-radius:5px;
+margin-top:10px;
+}
+
+.progress-bar{
+height:100%;
+background:#3b82f6;
+border-radius:5px;
+}
+
+/* DELETE BUTTON */
+
+.delete-btn{
+display:inline-block;
+margin-top:10px;
+color:#f87171;
+text-decoration:none;
+font-size:14px;
+}
+
+/* =========================
+FORMS (DASHBOARD)
+========================= */
+
+form{
+max-width:600px;
+margin-top:20px;
+}
+
+input, select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+background:rgba(255,255,255,0.08);
+color:white;
+}
+
+button{
+width:100%;
+padding:14px;
+margin-top:15px;
+background:#3b82f6;
+border:none;
+border-radius:6px;
+color:white;
+cursor:pointer;
+font-size:15px;
+}
+
+button:hover{
+background:#2563eb;
+}
+
+/* TRANSACTION TABLE */
+
+.transactions-table{
+width:100%;
+margin-top:30px;
+border-collapse:collapse;
+}
+
+.transactions-table th,
+.transactions-table td{
+padding:12px;
+border-bottom:1px solid rgba(255,255,255,0.1);
+text-align:left;
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+z-index:999;
+align-items:center;
+justify-content:center;
+}
+
+.modal-content{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+width:400px;
+max-width:90%;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.add-btn{
+margin:20px 0;
+padding:12px 20px;
+background:#3b82f6;
+border:none;
+border-radius:6px;
+color:white;
+cursor:pointer;
+}
+
+.close-btn{
+margin-top:10px;
+background:#ef4444;
+padding:10px;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* =========================
+RESPONSIVE
+========================= */
+
+@media (max-width:900px){
+
+.sidebar{
+display:none;
+}
+
+.layout{
+flex-direction:column;
+}
+
+.topbar{
+flex-direction:column;
+gap:10px;
+}
+
+.content{
+padding:25px;
+}
+
+.wallet-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+/* =========================
+FINTECH MODAL
+========================= */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+backdrop-filter:blur(4px);
+z-index:999;
+align-items:center;
+justify-content:center;
+animation:fadeIn 0.2s ease;
+}
+
+.modal-box{
+width:420px;
+max-width:95%;
+background:rgba(30,41,59,0.9);
+border-radius:12px;
+padding:25px;
+backdrop-filter:blur(10px);
+box-shadow:0 15px 40px rgba(0,0,0,0.4);
+animation:scaleIn 0.2s ease;
+}
+
+.modal-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.modal-close{
+cursor:pointer;
+font-size:22px;
+color:#f87171;
+}
+
+.modal-box label{
+font-size:13px;
+margin-top:8px;
+display:block;
+color:#cbd5f5;
+}
+
+.modal-box select,
+.modal-box input{
+width:100%;
+padding:10px;
+margin-top:6px;
+margin-bottom:10px;
+border:none;
+border-radius:6px;
+background:rgba(255,255,255,0.08);
+color:white;
+}
+
+.modal-btn{
+width:100%;
+padding:12px;
+background:#3b82f6;
+border:none;
+border-radius:6px;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+.modal-btn:hover{
+background:#2563eb;
+}
+
+/* animations */
+
+@keyframes fadeIn{
+from{opacity:0}
+to{opacity:1}
+}
+
+@keyframes scaleIn{
+from{
+transform:scale(0.9);
+opacity:0
+}
+to{
+transform:scale(1);
+opacity:1
+}
+}
+
+.mini-transactions{
+width:100%;
+margin-top:10px;
+border-collapse:collapse;
+font-size:13px;
+}
+
+.mini-transactions th,
+.mini-transactions td{
+padding:6px;
+border-bottom:1px solid rgba(255,255,255,0.08);
+text-align:left;
+}
+
+/* =========================
+SELECT DROPDOWN OPTIONS FIX
+========================= */
+
+select option{
+background:#374151;   /* gray background */
+color:white;          /* white text */
+}
+
+/* Optional hover color */
+
+select option:hover{
+background:#4b5563;
+}
